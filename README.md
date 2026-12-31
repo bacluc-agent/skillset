@@ -31,6 +31,17 @@ Skills load automatically when relevant; they appear namespaced as `api-platform
 | `api-docs` | OpenAPI customization, hiding operations, factory decoration |
 | `api-test` | Functional tests with `ApiTestCase` (Symfony) and HTTP tests (Laravel) |
 
+## OpenCode installation
+
+Install the package and copy its skills into the current project:
+
+```
+npm install api-platform-skillset
+npx api-platform-skillset
+```
+
+The command installs into `.opencode/skills` by default, or into an exact destination with `npx api-platform-skillset --target path/to/skills`. It is safe to run repeatedly and only overwrites the 15 package-owned skill directories; unrelated files are preserved. If npm is unavailable, clone this repository and copy the directories under `skills/` into `.opencode/skills/` (or your chosen skills root).
+
 ## Other agents (Cursor, GitHub Copilot, OpenAI Codex, Gemini, …)
 
 The plugin format is specific to Claude Code. For any other agent, copy this repo's [`AGENTS.md`](AGENTS.md) into the root of your API Platform project — it is the de-facto file Cursor, GitHub Copilot, OpenAI Codex and Gemini read when a session starts. It points the agent at the canonical documentation instead of stale training data.
